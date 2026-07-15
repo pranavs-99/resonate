@@ -1,0 +1,42 @@
+# XcodeGen project definition for Resonate (single-target watchOS app).
+# Usage:  brew install xcodegen && xcodegen generate && open Resonate.xcodeproj
+name: Resonate
+options:
+  bundleIdPrefix: com.pranav
+  deploymentTarget:
+    watchOS: "10.0"
+  createIntermediateGroups: true
+
+targets:
+  Resonate:
+    type: application
+    platform: watchOS
+    sources:
+      - ResonateWatch
+    info:
+      path: ResonateWatch/Info.plist
+      properties:
+        WKApplication: true
+        WKBackgroundModes:
+          - workout-processing
+        NSHealthShareUsageDescription: >-
+          Resonate reads heart-rate variability during focus sessions to
+          detect attentional drift. Data never leaves your watch.
+        NSHealthUpdateUsageDescription: >-
+          Resonate runs a workout session during focus blocks so the watch
+          samples heart rate frequently enough to estimate HRV.
+        NSMotionUsageDescription: >-
+          Resonate uses wrist-motion data only to discard HRV readings taken
+          while your wrist is moving. Motion data is not stored.
+    entitlements:
+      path: ResonateWatch/Resonate.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pranav.resonate
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "4"
