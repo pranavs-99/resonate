@@ -17,6 +17,9 @@ targets:
       path: ResonateWatch/Info.plist
       properties:
         WKApplication: true
+        # Standalone watch app, no iPhone companion. Without this the
+        # installer demands a WKCompanionAppBundleIdentifier and fails.
+        WKWatchOnly: true
         WKBackgroundModes:
           - workout-processing
         NSHealthShareUsageDescription: >-
